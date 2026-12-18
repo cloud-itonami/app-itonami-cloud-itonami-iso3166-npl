@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { OperatorEntity } from './OperatorEntity.js';
+import type { Iso3166NplSchemeEntry } from './Iso3166NplSchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,39 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace TaxRegistration {
+export namespace Iso3166NplReceipt {
   export type PropertyKeys =
-    | 'businessLicenseNumber'
-    | 'complianceStatus'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'registrationDate'
-    | 'taxAuthority'
-    | 'taxRegId'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
     | 'validationDigest'
-    | 'vatNumber';
+    | 'verifiedAt';
 
   export interface Links {
-    readonly operator: $SingleLinkAccessor<OperatorEntity>;
+    readonly schemeEntry: $SingleLinkAccessor<Iso3166NplSchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BusinessLicenseNumber'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly businessLicenseNumber: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ComplianceStatus'
-     */
-    readonly complianceStatus: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -63,12 +58,6 @@ export namespace TaxRegistration {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -81,21 +70,39 @@ export namespace TaxRegistration {
     /**
      *   property status: active
      *
-     *   display name: 'RegistrationDate'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly registrationDate: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TaxAuthority'
+     *   display name: 'ReceiptId'
      */
-    readonly taxAuthority: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'TaxRegId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly taxRegId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -111,41 +118,41 @@ export namespace TaxRegistration {
     /**
      *   property status: active
      *
-     *   display name: 'VatNumber'
+     *   display name: 'VerifiedAt'
      */
-    readonly vatNumber: $PropType['string'] | undefined;
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<TaxRegistration, TaxRegistration.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166NplReceipt, Iso3166NplReceipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof TaxRegistration.Props = keyof TaxRegistration.Props,
-  > = $Osdk.Instance<TaxRegistration, OPTIONS, K>;
+    K extends keyof Iso3166NplReceipt.Props = keyof Iso3166NplReceipt.Props,
+  > = $Osdk.Instance<Iso3166NplReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof TaxRegistration.Props = keyof TaxRegistration.Props,
+    K extends keyof Iso3166NplReceipt.Props = keyof Iso3166NplReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface TaxRegistration extends $ObjectTypeDefinition {
+export interface Iso3166NplReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'TaxRegistration';
-  primaryKeyApiName: 'taxRegId';
+  apiName: 'Iso3166NplReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: TaxRegistration.ObjectSet;
-    props: TaxRegistration.Props;
-    linksType: TaxRegistration.Links;
-    strictProps: TaxRegistration.StrictProps;
-    requiredProps: 'taxRegId';
-    apiName: 'TaxRegistration';
-    description: "A record tracking the operator's local business license and tax registration obligations in Nepal.";
-    displayName: 'Local Business & Tax Registration';
+    objectSet: Iso3166NplReceipt.ObjectSet;
+    props: Iso3166NplReceipt.Props;
+    linksType: Iso3166NplReceipt.Links;
+    strictProps: Iso3166NplReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Iso3166NplReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISO3166-NPL.';
+    displayName: 'ISO3166-NPL Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,30 +160,24 @@ export interface TaxRegistration extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      operator: $ObjectMetadata.Link<OperatorEntity, false>;
+      schemeEntry: $ObjectMetadata.Link<Iso3166NplSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'taxRegId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BusinessLicenseNumber'
+       *   display name: 'CanonicalTargetId'
        */
-      businessLicenseNumber: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ComplianceStatus'
-       */
-      complianceStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -192,12 +193,6 @@ export interface TaxRegistration extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -210,21 +205,39 @@ export interface TaxRegistration extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RegistrationDate'
+       *   display name: 'OntologyVerificationState'
        */
-      registrationDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TaxAuthority'
+       *   display name: 'ReceiptId'
        */
-      taxAuthority: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TaxRegId'
+       *   display name: 'RepositoryAnchorId'
        */
-      taxRegId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -240,25 +253,25 @@ export interface TaxRegistration extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'VatNumber'
+       *   display name: 'VerifiedAt'
        */
-      vatNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.TaxRegistration';
+    rid: 'ri.Iso3166NplReceipt';
     status: 'ACTIVE';
-    titleProperty: 'taxRegId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const TaxRegistration = {
+export const Iso3166NplReceipt = {
   type: 'object',
-  apiName: 'TaxRegistration',
+  apiName: 'Iso3166NplReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'taxRegId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.TaxRegistration',
+    rid: 'ri.Iso3166NplReceipt',
   },
-} satisfies TaxRegistration & { internalDoNotUseMetadata: { rid: string } } as TaxRegistration;
+} satisfies Iso3166NplReceipt & { internalDoNotUseMetadata: { rid: string } } as Iso3166NplReceipt;

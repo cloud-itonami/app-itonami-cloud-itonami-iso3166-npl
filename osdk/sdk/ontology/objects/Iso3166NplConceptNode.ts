@@ -1,8 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ProcurementRegistration } from './ProcurementRegistration.js';
-import type { RegulatoryChange } from './RegulatoryChange.js';
+import type { Iso3166NplSchemeEntry } from './Iso3166NplSchemeEntry.js';
+import type { Iso3166NplCrosswalkEdge } from './Iso3166NplCrosswalkEdge.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,53 +16,60 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace LocalContentRule {
+export namespace Iso3166NplConceptNode {
   export type PropertyKeys =
-    | 'applicableSectors'
-    | 'changeId'
+    | 'canonicalLabel'
+    | 'canonicalTargetId'
+    | 'classificationCode'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'effectiveDate'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isEnforced'
-    | 'minimumLocalContentPercent'
-    | 'registrationId'
-    | 'ruleId'
-    | 'ruleName'
+    | 'hierarchyDepth'
+    | 'ontologyVerificationState'
+    | 'parentConceptCode'
+    | 'repositoryAnchorId'
+    | 'schemeEntryId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly registration: $SingleLinkAccessor<ProcurementRegistration>;
-    readonly regulatoryChange: $SingleLinkAccessor<RegulatoryChange>;
+    readonly crosswalkEdges: Iso3166NplCrosswalkEdge.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Iso3166NplSchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ApplicableSectors'
+     *   display name: 'CanonicalLabel'
      */
-    readonly applicableSectors: $PropType['string'] | undefined;
+    readonly canonicalLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ChangeId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly changeId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ClassificationCode'
+     */
+    readonly classificationCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'];
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EffectiveDate'
-     */
-    readonly effectiveDate: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -84,33 +91,33 @@ export namespace LocalContentRule {
     /**
      *   property status: active
      *
-     *   display name: 'IsEnforced'
+     *   display name: 'HierarchyDepth'
      */
-    readonly isEnforced: $PropType['boolean'] | undefined;
+    readonly hierarchyDepth: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MinimumLocalContentPercent'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly minimumLocalContentPercent: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegistrationId'
+     *   display name: 'ParentConceptCode'
      */
-    readonly registrationId: $PropType['string'] | undefined;
+    readonly parentConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RuleId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly ruleId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RuleName'
+     *   display name: 'SchemeEntryId'
      */
-    readonly ruleName: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -126,35 +133,35 @@ export namespace LocalContentRule {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<LocalContentRule, LocalContentRule.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166NplConceptNode, Iso3166NplConceptNode.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof LocalContentRule.Props = keyof LocalContentRule.Props,
-  > = $Osdk.Instance<LocalContentRule, OPTIONS, K>;
+    K extends keyof Iso3166NplConceptNode.Props = keyof Iso3166NplConceptNode.Props,
+  > = $Osdk.Instance<Iso3166NplConceptNode, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof LocalContentRule.Props = keyof LocalContentRule.Props,
+    K extends keyof Iso3166NplConceptNode.Props = keyof Iso3166NplConceptNode.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface LocalContentRule extends $ObjectTypeDefinition {
+export interface Iso3166NplConceptNode extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'LocalContentRule';
-  primaryKeyApiName: 'ruleId';
+  apiName: 'Iso3166NplConceptNode';
+  primaryKeyApiName: 'conceptNodeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: LocalContentRule.ObjectSet;
-    props: LocalContentRule.Props;
-    linksType: LocalContentRule.Links;
-    strictProps: LocalContentRule.StrictProps;
-    requiredProps: 'ruleId';
-    apiName: 'LocalContentRule';
-    description: 'A regulatory rule governing local-content requirements for government contracts in Nepal.';
-    displayName: 'Local-Content Rule';
+    objectSet: Iso3166NplConceptNode.ObjectSet;
+    props: Iso3166NplConceptNode.Props;
+    linksType: Iso3166NplConceptNode.Links;
+    strictProps: Iso3166NplConceptNode.StrictProps;
+    requiredProps: 'conceptNodeId';
+    apiName: 'Iso3166NplConceptNode';
+    description: 'Deterministic classification node implementing oac.KuniChiikiBunrui.';
+    displayName: 'ISO3166-NPL Concept Node';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -162,43 +169,49 @@ export interface LocalContentRule extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      registration: $ObjectMetadata.Link<ProcurementRegistration, false>;
-      regulatoryChange: $ObjectMetadata.Link<RegulatoryChange, false>;
+      crosswalkEdges: $ObjectMetadata.Link<Iso3166NplCrosswalkEdge, true>;
+      schemeEntry: $ObjectMetadata.Link<Iso3166NplSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'ruleId';
+    primaryKeyApiName: 'conceptNodeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ApplicableSectors'
+       *   display name: 'CanonicalLabel'
        */
-      applicableSectors: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ChangeId'
+       *   display name: 'CanonicalTargetId'
        */
-      changeId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ClassificationCode'
+       */
+      classificationCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EffectiveDate'
-       */
-      effectiveDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -220,33 +233,33 @@ export interface LocalContentRule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsEnforced'
+       *   display name: 'HierarchyDepth'
        */
-      isEnforced: $PropertyDef<'boolean', 'nullable', 'single'>;
+      hierarchyDepth: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MinimumLocalContentPercent'
+       *   display name: 'OntologyVerificationState'
        */
-      minimumLocalContentPercent: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegistrationId'
+       *   display name: 'ParentConceptCode'
        */
-      registrationId: $PropertyDef<'string', 'nullable', 'single'>;
+      parentConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RuleId'
+       *   display name: 'RepositoryAnchorId'
        */
-      ruleId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RuleName'
+       *   display name: 'SchemeEntryId'
        */
-      ruleName: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -260,21 +273,21 @@ export interface LocalContentRule extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.LocalContentRule';
+    rid: 'ri.Iso3166NplConceptNode';
     status: 'ACTIVE';
-    titleProperty: 'ruleId';
+    titleProperty: 'conceptNodeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const LocalContentRule = {
+export const Iso3166NplConceptNode = {
   type: 'object',
-  apiName: 'LocalContentRule',
+  apiName: 'Iso3166NplConceptNode',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'ruleId',
+  primaryKeyApiName: 'conceptNodeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.LocalContentRule',
+    rid: 'ri.Iso3166NplConceptNode',
   },
-} satisfies LocalContentRule & { internalDoNotUseMetadata: { rid: string } } as LocalContentRule;
+} satisfies Iso3166NplConceptNode & { internalDoNotUseMetadata: { rid: string } } as Iso3166NplConceptNode;
